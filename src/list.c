@@ -43,7 +43,7 @@ set_moat(int y, int x, THING *tp)
 {
     place_at(y, x)->p_mi = tp ? (unsigned char) (tp - things_pool + 1) : 0;
 }
-static THING *free_things;
+THING *free_things;			/* counted by z_room (new_level.c) */
 static bool pool_ready;
 
 #ifdef MASTER
@@ -148,6 +148,8 @@ new_item()
 	}
 	pool_ready = TRUE;
     }
+    if (free_things == NULL)
+	z_reclaim(FALSE);	/* new_level.c */
     if ((item = free_things) == NULL)
 	fatal("Out of room for monsters and objects\n");
     free_things = item->l_next;

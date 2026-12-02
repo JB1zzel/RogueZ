@@ -1,0 +1,40 @@
+Banked units (module code minus resident functions, plus its strings)
+total 77232 bytes in 5 banks of 16352 usable bytes (the last 12640: data, MENU)
+
+  bank 0: 16089 bytes (295 free)
+    move 4730, chase 4510, rooms 3662, passages 3187
+
+  bank 1: 16221 bytes (163 free)
+    pack+things 9954, fight 6267
+
+  bank 2: 16149 bytes (235 free)
+    potions 3803, daemons 2579, monsters 2245, rip 2087, zcold+zfmt 1697, rings 1515, new_level 1467, armor 756
+
+  bank 3: 16331 bytes (53 free)
+    command 6577, sticks 5000, misc+zlook 3785, wizard 969
+
+  bank 4: 12442 bytes (3942 free)
+    scrolls 3539, init 2271, weapons 2078, save+zsave 1300, options 1157, main 1094, zmap+zmini 1003
+
+far calls in the recorded games: 18072 of 2639824 calls (0.68%)
+most frequent far calls:
+      4452  command (command, bank 3) -> do_move (move, bank 0)
+      4361  playit (main, bank 4) -> command (command, bank 3)
+      4126  do_move (move, bank 0) -> floor_at (pack, bank 1)
+      1540  floor_ch (pack, bank 1) -> show_floor (misc, bank 3)
+       625  look (zlook, bank 3) -> see_monst (chase, bank 0)
+       338  look (zlook, bank 3) -> wake_monster (monsters, bank 2)
+       164  fight (fight, bank 1) -> runto (chase, bank 0)
+       164  do_move (move, bank 0) -> fight (fight, bank 1)
+       157  find_floor (rooms, bank 0) -> rnd_room (new_level, bank 2)
+       155  new_monster (monsters, bank 2) -> roomin (chase, bank 0)
+       143  do_chase (chase, bank 0) -> attack (fight, bank 1)
+       126  command (command, bank 3) -> do_run (move, bank 0)
+       117  door_open (move, bank 0) -> wake_monster (monsters, bank 2)
+       115  new_level (new_level, bank 2) -> roomin (chase, bank 0)
+       107  do_rooms (rooms, bank 0) -> randmonster (monsters, bank 2)
+
+far-call stubs needed: 95 functions called across banks or from resident code, 14 used as function pointers (108 distinct)
+
+S2 (fixed card bank): resident code 5968 + tables 3640 + library ~5000 = ~14608 of 16384
+RAM (data + bss, no heap/stack): 23973

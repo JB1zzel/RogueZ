@@ -136,7 +136,7 @@ read_scroll()
 			    mp.x = x;
 			}
 		    }
-	    if (i == 0)
+	    if (i == 0 || !ZROOM)
 		msg("you hear a faint cry of anguish in the distance");
 	    else
 	    {

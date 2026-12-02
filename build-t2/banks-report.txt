@@ -1,0 +1,40 @@
+Banked units (module code minus resident functions, plus its strings)
+total 77238 bytes in 5 banks of 16352 usable bytes (the last 12640: data, MENU)
+
+  bank 0: 16216 bytes (168 free)
+    potions 3803, daemons 2579, rip 2087, weapons 2078, zcold+zfmt 1697, rings 1515, save+zsave 1300, options 1157
+
+  bank 1: 16203 bytes (181 free)
+    rooms 3662, scrolls 3539, passages 3187, monsters 2245, new_level 1467, main 1100, zmap+zmini 1003
+
+  bank 2: 16331 bytes (53 free)
+    command 6577, sticks 5000, misc+zlook 3785, wizard 969
+
+  bank 3: 16263 bytes (121 free)
+    fight 6267, move 4730, chase 4510, armor 756
+
+  bank 4: 12225 bytes (4159 free)
+    pack+things 9954, init 2271
+
+far calls in the recorded games: 17806 of 2639824 calls (0.67%)
+most frequent far calls:
+      4452  command (command, bank 2) -> do_move (move, bank 3)
+      4361  playit (main, bank 1) -> command (command, bank 2)
+      4126  do_move (move, bank 3) -> floor_at (pack, bank 4)
+      1540  floor_ch (pack, bank 4) -> show_floor (misc, bank 2)
+       625  look (zlook, bank 2) -> see_monst (chase, bank 3)
+       338  look (zlook, bank 2) -> wake_monster (monsters, bank 1)
+       185  enter_room (rooms, bank 1) -> door_open (move, bank 3)
+       185  enter_room (rooms, bank 1) -> roomin (chase, bank 3)
+       162  leave_room (rooms, bank 1) -> door_open (move, bank 3)
+       162  do_move (move, bank 3) -> leave_room (rooms, bank 1)
+       161  do_move (move, bank 3) -> enter_room (rooms, bank 1)
+       155  new_monster (monsters, bank 1) -> roomin (chase, bank 3)
+       126  command (command, bank 2) -> do_run (move, bank 3)
+       117  door_open (move, bank 3) -> wake_monster (monsters, bank 1)
+       115  new_level (new_level, bank 1) -> roomin (chase, bank 3)
+
+far-call stubs needed: 100 functions called across banks or from resident code, 14 used as function pointers (111 distinct)
+
+S2 (fixed card bank): resident code 5968 + tables 3640 + library ~5000 = ~14608 of 16384
+RAM (data + bss, no heap/stack): 23973

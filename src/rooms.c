@@ -116,7 +116,7 @@ do_rooms()
 	/*
 	 * Put the gold in
 	 */
-	if (rnd(2) == 0 && (!amulet || level >= max_level))
+	if (rnd(2) == 0 && (!amulet || level >= max_level) && ZGOLDOK)
 	{
 	    THING *gold;
 
@@ -133,7 +133,7 @@ do_rooms()
 	/*
 	 * Put the monster in
 	 */
-	if (rnd(100) < (rp->r_goldval > 0 ? 80 : 25))
+	if (rnd(100) < (rp->r_goldval > 0 ? 80 : 25) && ZROOM)
 	{
 	    tp = new_item();
 	    find_floor(rp, &mp, FALSE, TRUE);

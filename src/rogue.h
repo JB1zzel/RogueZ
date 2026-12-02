@@ -99,6 +99,10 @@ extern char z_upstairs;		/* rogue_crt0.asm (bss_keep: kept over new games): MENU
 #define flat(y,x)	(place_at(y, x)->p_flags)
 #define moat(y,x)	thing_of(place_at(y, x)->p_mi)
 #define p_monst_of(pp)	thing_of((pp)->p_mi)
+int z_reclaim(int);
+int z_room(int n);		/* new_level.c: n things free? */
+#define ZGOLDOK z_room(20)		/* gold goes first ... */
+#define ZROOM z_room(10)		/* ... and 10 are kept in reserve */
 #define NTHINGS		100	/* monsters and objects alive at once (pool) */
 #define unc(cp)		(cp).y, (cp).x
 #ifdef MASTER

@@ -146,13 +146,13 @@ put_things()
     /*
      * check for treasure rooms, and if so, put it in.
      */
-    if (rnd(TREAS_ROOM) == 0)
+    if (rnd(TREAS_ROOM) == 0 && ZROOM)
 	treas_room();
     /*
      * Do MAXOBJ attempts to put things on a level
      */
     for (i = 0; i < MAXOBJ; i++)
-	if (rnd(100) < 36)
+	if (rnd(100) < 36 && ZROOM)
 	{
 	    /*
 	     * Pick a new object and link it in the list
@@ -208,7 +208,7 @@ treas_room()
     if (spots > (MAXTREAS - MINTREAS))
 	spots = (MAXTREAS - MINTREAS);
     num_monst = nm = rnd(spots) + MINTREAS;
-    while (nm--)
+    while (nm-- && ZROOM)
     {
 	find_floor(rp, &mp, 2 * MAXTRIES, FALSE);
 	tp = new_thing();
@@ -230,7 +230,7 @@ treas_room()
     while (nm--)
     {
 	spots = 0;
-	if (find_floor(rp, &mp, MAXTRIES, TRUE))
+	if (ZROOM && find_floor(rp, &mp, MAXTRIES, TRUE))
 	{
 	    tp = new_item();
 	    new_monster(tp, randmonster(FALSE), &mp);
@@ -239,4 +239,75 @@ treas_room()
 	}
     }
     level--;
+}
+
+/*
+ * z_reclaim: free a thing.  Gold goes first (it only adds to the score):
+ * the gold pile furthest from the hero, then (unless only gold will do) the
+ * object furthest away (never the amulet), then one a monster carries.
+ */
+int
+z_reclaim(int goldonly)
+{
+    THING *obj, *best;
+    int d, bd, g, y, x;
+
+    for (g = TRUE; g >= goldonly; g--)
+    {
+	best = NULL;
+	bd = -1;
+	for (obj = lvl_obj; obj != NULL; obj = next(obj))
+	{
+	    if (obj->o_type == AMULET || (g && obj->o_type != GOLD))
+		continue;
+	    if ((d = dist_cp(&obj->o_pos, &hero)) > bd)
+	    {
+		bd = d;
+		best = obj;
+	    }
+	}
+	if (best != NULL)
+	{
+	    y = best->o_pos.y;
+	    x = best->o_pos.x;
+	    detach(lvl_obj, best);
+	    discard(best);
+	    chat(y, x) = (flat(y, x) & F_PASS) ? PASSAGE : FLOOR;
+	    if (cansee(y, x))
+		mvaddch(y, x, chat(y, x));
+	    return TRUE;
+	}
+    }
+    if (!goldonly)
+	for (obj = mlist; obj != NULL; obj = next(obj))
+	    if ((best = obj->t_pack) != NULL)
+	    {
+		detach(obj->t_pack, best);
+		discard(best);
+		return TRUE;
+	    }
+    return FALSE;
+}
+
+/*
+ * z_room: are n things free?  An optional object or monster (n = 10, the
+ * reserve) may take a gold pile's place; gold (n = 20) never does.
+ */
+int
+z_room(int n)
+{
+    extern THING *free_things;
+    THING *t;
+    int f;
+
+    for (;;)
+    {
+	f = 0;
+	for (t = free_things; t != NULL; t = next(t))
+	    f++;
+	if (f >= n)
+	    return TRUE;
+	if (n > 10 || !z_reclaim(TRUE))
+	    return FALSE;
+    }
 }

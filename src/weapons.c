@@ -123,7 +123,16 @@ fall(THING *obj, bool pr)
 {
     PLACE *pp;
     static coord fpos;
+    THING *op;
 
+    if (obj->o_group)			/* join a pile nearby */
+	for (op = lvl_obj; op != NULL; op = next(op))
+	    if (op->o_group == obj->o_group && dist_cp(&op->o_pos, &obj->o_pos) <= 2)
+	    {
+		op->o_count += obj->o_count;
+		discard(obj);
+		return;
+	    }
     if (fallpos(&obj->o_pos, &fpos))
     {
 	pp = INDEX(fpos.y, fpos.x);

@@ -145,7 +145,7 @@ MENU, help, saving, new games
     addresses (mth_addr.def).  Menu commands reach the game as 0 + code
     ($81-$85), turned into S o M ^R Q in zb_getkey.
   * Saving (S, or DIAMOND S): z88/zsave.asm (banked with save.c, like
-    zlook.asm) packs RAM from __data_start to __bss_end into rogue.sav,
+    zlook.asm) packs RAM from __data_start to __bss_end into rogue.sav (on the Panel default device, read with OS_Nq PA_Dev),
     after 8 bytes that identify the build.  The packing is a small LZ
     (literal runs and back-copies of 3-130 bytes; a 256-entry hash of byte
     pairs, plus the byte before for runs): 23K of RAM became 5.8K in a test
@@ -198,3 +198,24 @@ Not done yet
   * the winner's banner (13 rows)
   * the stack limit for OZ applications: 650 bytes measured, the deepest
     possible maze needs perhaps 850 - to confirm against OZ's documentation
+
+Running out of monsters and objects (step 30)
+  Every monster and object comes from a pool of NTHINGS (100) and
+  new_item() used to stop the game when it was empty ("Out of room for
+  monsters and objects").  Now (src/new_level.c z_room, z_reclaim):
+  * 10 are kept in reserve: a level's objects, room and treasure-room
+    monsters, wanderers, monsters' packs and create monster are left out
+    when fewer are free, and an optional one takes a gold pile's place
+  * gold is not made with fewer than 20 free
+  * if the pool still empties (many missiles), the furthest gold pile goes,
+    then the furthest object (never the amulet), then a monster's item
+  * a missile landing within a square of a pile from the same quiver
+    (o_group) joins it (src/weapons.c fall)
+  The same code is in the Spectrum build.  The extra 1K of code needed a
+  sixth code bank: banks $39-$3E (the last holds the data and help), and the
+  RAM application is now 7 banks, the most OZ 4's installer loads.
+  Tested: Linux builds with pools of 100, 30 and 16, 120 random games each
+  (5000 keys, going down with > anywhere) under ASan/UBSan, and scripted
+  throwing in all directions with a pool of 16 (reclaims, no stop); the
+  seed-7 card against Linux, 150 random keys and a throwing run, every
+  screen identical; save, KILL, restore on the card.

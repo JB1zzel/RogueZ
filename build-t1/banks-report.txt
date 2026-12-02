@@ -1,0 +1,43 @@
+Banked units (module code minus resident functions, plus its strings)
+total 83633 bytes in 6 banks of 16288 usable bytes (the last 12448: data, MENU)
+
+  bank 0: 13277 bytes (3107 free)
+    fight 6641, rip 3820, zcold+zfmt 1751, options 1065
+
+  bank 1: 16200 bytes (184 free)
+    sticks 5398, potions 3988, daemons 2682, weapons 2205, rings 1552, daemon 375
+
+  bank 2: 16265 bytes (119 free)
+    command 6816, misc+zlook 3901, init 2360, save+zsave 1300, main 1111, armor 777
+
+  bank 3: 15426 bytes (958 free)
+    pack+things 10476, move 4950
+
+  bank 4: 16144 bytes (240 free)
+    chase 4756, rooms 4006, passages 3453, monsters 2384, new_level 1545
+
+  bank 5:  6321 bytes (10063 free)
+    scrolls 3737, zview 1088, wizard 1012, zmap 484
+
+far calls in the recorded games: 11866 of 2639824 calls (0.45%)
+most frequent far calls:
+      4452  command (command, bank 2) -> do_move (move, bank 3)
+      2304  do_move (move, bank 3) -> roomin (chase, bank 4)
+      1540  floor_ch (pack, bank 3) -> show_floor (misc, bank 2)
+       625  look (zlook, bank 2) -> see_monst (chase, bank 4)
+       433  chase (chase, bank 4) -> rndmove (move, bank 3)
+       338  look (zlook, bank 2) -> wake_monster (monsters, bank 4)
+       185  enter_room (rooms, bank 4) -> door_open (move, bank 3)
+       164  fight (fight, bank 0) -> runto (chase, bank 4)
+       164  do_move (move, bank 3) -> fight (fight, bank 0)
+       162  leave_room (rooms, bank 4) -> door_open (move, bank 3)
+       162  do_move (move, bank 3) -> leave_room (rooms, bank 4)
+       161  do_move (move, bank 3) -> enter_room (rooms, bank 4)
+       143  do_chase (chase, bank 4) -> attack (fight, bank 0)
+       126  command (command, bank 2) -> do_run (move, bank 3)
+       117  door_open (move, bank 3) -> wake_monster (monsters, bank 4)
+
+far-call stubs needed: 93 functions called across banks or from resident code, 14 used as function pointers (104 distinct)
+
+S2 (fixed card bank): resident code 4800 + tables 3570 + library ~5000 = ~13370 of 16384
+RAM (data + bss, no heap/stack): 23967

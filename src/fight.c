@@ -622,7 +622,7 @@ killed(THING *tp, bool pr)
 	{
 	    THING *gold;
 
-	    if (fallpos(&tp->t_pos, &tp->t_room->r_gold) && level >= max_level)
+	    if (fallpos(&tp->t_pos, &tp->t_room->r_gold) && level >= max_level && ZGOLDOK)
 	    {
 		gold = new_item();
 		gold->o_type = GOLD;

@@ -24,11 +24,28 @@
 ;                             (RAM is spoilt: start a new game)
 ; int z_savexists(char *name) 1 if the file can be opened
 ; void z_savedel(char *name)
+; int oz_paneldev(char *buf) the Panel's default device (PA_Dev, 16 bytes)
+;                             into buf; its length, 0 if OZ gives none
 
 	MODULE	zsave
 	INCLUDE	"fileio.def"
+	INCLUDE	"syspar.def"
 
 	SECTION	code_compiler
+
+._oz_paneldev
+	pop	bc
+	pop	de
+	push	de
+	push	bc
+	ld	bc,pa_dev
+	ld	a,16
+	call_oz(os_nq)
+	ld	h,0
+	ld	l,a
+	ret	nc
+	ld	l,h
+	ret
 
 	defc	ZV_NAMELEN = 48
 	defc	ZC_OBUF = 512		; output buffer: zb_shown + 512 ...
@@ -412,6 +429,7 @@
 	GLOBAL	_z_ramload
 	GLOBAL	_z_savexists
 	GLOBAL	_z_savedel
+	GLOBAL	_oz_paneldev
 	GLOBAL	__data_start
 	GLOBAL	__bss_end
 	GLOBAL	_main

@@ -29,7 +29,7 @@ assert len(used) <= 7, 'the RAM application has %d banks; OZ 4 loads 7' % len(us
 for i in used:
     bn = 'bank%d.bin' % i
     open(os.path.join(out, bn), 'wb').write(epr[i * 0x4000:(i + 1) * 0x4000])
-    args += [bn, '%02x%04x' % (0x38 + i, 0xC000 if i in (1, 7) else 0x8000)]
+    args += [bn, '%02x%04x' % (0x38 + i, 0xC000 if i == 7 else 0x8000)]
 subprocess.run(args, cwd=out, check=True)
 for i in used:
     os.remove(os.path.join(out, 'bank%d.bin' % i))

@@ -1,0 +1,43 @@
+Banked units (module code minus resident functions, plus its strings)
+total 88937 bytes in 6 banks of 15872 usable bytes
+
+  bank 0: 13645 bytes (2739 free)
+    chase 4756, rooms 4006, monsters 2384, new_level 1487, wizard 1012
+
+  bank 1: 15567 bytes (817 free)
+    sticks 5398, potions 3988, daemons 2682, rings 1552, zview 1088, zmap 484, daemon 375
+
+  bank 2: 14921 bytes (1463 free)
+    command 9162, misc+zlook 3901, main 1081, armor 777
+
+  bank 3: 14435 bytes (1949 free)
+    options 3906, rip 3820, passages 3453, zcold 1929, save+zsave 1327
+
+  bank 4: 14943 bytes (1441 free)
+    fight 6641, scrolls 3737, init 2360, weapons 2205
+
+  bank 5: 15426 bytes (958 free)
+    pack+things 10476, move 4950
+
+far calls in the recorded games: 11935 of 2639824 calls (0.45%)
+most frequent far calls:
+      4452  command (command, bank 2) -> do_move (move, bank 5)
+      2304  do_move (move, bank 5) -> roomin (chase, bank 0)
+      1540  floor_ch (pack, bank 5) -> show_floor (misc, bank 2)
+       625  look (zlook, bank 2) -> see_monst (chase, bank 0)
+       433  chase (chase, bank 0) -> rndmove (move, bank 5)
+       338  look (zlook, bank 2) -> wake_monster (monsters, bank 0)
+       185  enter_room (rooms, bank 0) -> door_open (move, bank 5)
+       164  fight (fight, bank 4) -> runto (chase, bank 0)
+       164  do_move (move, bank 5) -> fight (fight, bank 4)
+       162  leave_room (rooms, bank 0) -> door_open (move, bank 5)
+       162  do_move (move, bank 5) -> leave_room (rooms, bank 0)
+       161  do_move (move, bank 5) -> enter_room (rooms, bank 0)
+       143  do_chase (chase, bank 0) -> attack (fight, bank 4)
+       126  command (command, bank 2) -> do_run (move, bank 5)
+       117  door_open (move, bank 5) -> wake_monster (monsters, bank 0)
+
+far-call stubs needed: 109 functions called across banks or from resident code, 16 used as function pointers (122 distinct)
+
+S2 (fixed card bank): resident code 4962 + tables 3570 + library ~5000 = ~13532 of 16384
+RAM (data + bss, no heap/stack): 24065

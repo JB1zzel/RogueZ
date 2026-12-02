@@ -1,0 +1,40 @@
+Banked units (module code minus resident functions, plus its strings)
+total 77250 bytes in 5 banks of 16336 usable bytes (the last 12656: data, MENU)
+
+  bank 0: 16271 bytes (113 free)
+    potions 3803, rooms 3662, passages 3187, rip 2618, monsters 2245, armor 756
+
+  bank 1: 16158 bytes (226 free)
+    command 6574, move 4730, misc+zlook 3754, main 1100
+
+  bank 2: 16253 bytes (131 free)
+    scrolls 3539, daemons 2579, weapons 2078, zcold+zfmt 1640, rings 1515, new_level 1467, save+zsave 1300, options 1166, wizard 969
+
+  bank 3: 16235 bytes (149 free)
+    fight 6261, sticks 5000, chase 4510, zmap 464
+
+  bank 4: 12333 bytes (4051 free)
+    pack+things 9954, init 2271, zmini 108
+
+far calls in the recorded games: 12126 of 2639824 calls (0.46%)
+most frequent far calls:
+      4126  do_move (move, bank 1) -> floor_at (pack, bank 4)
+      2304  do_move (move, bank 1) -> roomin (chase, bank 3)
+      1540  floor_ch (pack, bank 4) -> show_floor (misc, bank 1)
+       625  look (zlook, bank 1) -> see_monst (chase, bank 3)
+       433  chase (chase, bank 3) -> rndmove (move, bank 1)
+       338  look (zlook, bank 1) -> wake_monster (monsters, bank 0)
+       185  enter_room (rooms, bank 0) -> door_open (move, bank 1)
+       185  enter_room (rooms, bank 0) -> roomin (chase, bank 3)
+       164  do_move (move, bank 1) -> fight (fight, bank 3)
+       162  leave_room (rooms, bank 0) -> door_open (move, bank 1)
+       162  do_move (move, bank 1) -> leave_room (rooms, bank 0)
+       161  do_move (move, bank 1) -> enter_room (rooms, bank 0)
+       157  find_floor (rooms, bank 0) -> rnd_room (new_level, bank 2)
+       155  new_monster (monsters, bank 0) -> roomin (chase, bank 3)
+       117  door_open (move, bank 1) -> wake_monster (monsters, bank 0)
+
+far-call stubs needed: 100 functions called across banks or from resident code, 14 used as function pointers (111 distinct)
+
+S2 (fixed card bank): resident code 5949 + tables 3640 + library ~5000 = ~14589 of 16384
+RAM (data + bss, no heap/stack): 23967

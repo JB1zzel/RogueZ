@@ -121,6 +121,8 @@ wanderer()
     THING *tp;
     static coord cp;
 
+    if (!ZROOM)
+	return;
     tp = new_item();
     do
     {
@@ -217,7 +219,7 @@ wake_monster(int y, int x)
 void
 give_pack(THING *tp)
 {
-    if (level >= max_level && rnd(100) < monsters[tp->t_type-'A'].m_carry)
+    if (level >= max_level && rnd(100) < monsters[tp->t_type-'A'].m_carry && ZROOM)
 	attach(tp->t_pack, new_thing());
 }
 

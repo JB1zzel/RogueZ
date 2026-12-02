@@ -1,0 +1,140 @@
+in_tokens:
+        defb    $80, 68
+        defw    tok0 - in_tokens
+        defw    tok1 - in_tokens
+        defw    tok2 - in_tokens
+        defw    tok3 - in_tokens
+        defw    tok4 - in_tokens
+        defw    tok5 - in_tokens
+        defw    tok6 - in_tokens
+        defw    tok7 - in_tokens
+        defw    tok8 - in_tokens
+        defw    tok9 - in_tokens
+        defw    tok10 - in_tokens
+        defw    tok11 - in_tokens
+        defw    tok12 - in_tokens
+        defw    tok13 - in_tokens
+        defw    tok14 - in_tokens
+        defw    tok15 - in_tokens
+        defw    tok16 - in_tokens
+        defw    tok17 - in_tokens
+        defw    tok18 - in_tokens
+        defw    tok19 - in_tokens
+        defw    tok20 - in_tokens
+        defw    tok21 - in_tokens
+        defw    tok22 - in_tokens
+        defw    tok23 - in_tokens
+        defw    tok24 - in_tokens
+        defw    tok25 - in_tokens
+        defw    tok26 - in_tokens
+        defw    tok27 - in_tokens
+        defw    tok28 - in_tokens
+        defw    tok29 - in_tokens
+        defw    tok30 - in_tokens
+        defw    tok31 - in_tokens
+        defw    tok32 - in_tokens
+        defw    tok33 - in_tokens
+        defw    tok34 - in_tokens
+        defw    tok35 - in_tokens
+        defw    tok36 - in_tokens
+        defw    tok37 - in_tokens
+        defw    tok38 - in_tokens
+        defw    tok39 - in_tokens
+        defw    tok40 - in_tokens
+        defw    tok41 - in_tokens
+        defw    tok42 - in_tokens
+        defw    tok43 - in_tokens
+        defw    tok44 - in_tokens
+        defw    tok45 - in_tokens
+        defw    tok46 - in_tokens
+        defw    tok47 - in_tokens
+        defw    tok48 - in_tokens
+        defw    tok49 - in_tokens
+        defw    tok50 - in_tokens
+        defw    tok51 - in_tokens
+        defw    tok52 - in_tokens
+        defw    tok53 - in_tokens
+        defw    tok54 - in_tokens
+        defw    tok55 - in_tokens
+        defw    tok56 - in_tokens
+        defw    tok57 - in_tokens
+        defw    tok58 - in_tokens
+        defw    tok59 - in_tokens
+        defw    tok60 - in_tokens
+        defw    tok61 - in_tokens
+        defw    tok62 - in_tokens
+        defw    tok63 - in_tokens
+        defw    tok64 - in_tokens
+        defw    tok65 - in_tokens
+        defw    tok66 - in_tokens
+        defw    tok67 - in_tokens
+        defw    tok_end - in_tokens
+tok0:   defb    $65, $20
+tok1:   defb    $73, $20
+tok2:   defb    $74, $68
+tok3:   defb    $2C, $20
+tok4:   defb    $82, $80
+tok5:   defb    $20, $61
+tok6:   defb    $6E, $64
+tok7:   defb    $6F, $6E
+tok8:   defb    $73, $74
+tok9:   defb    $2E, $20
+tok10:   defb    $69, $6E
+tok11:   defb    $6F, $75
+tok12:   defb    $72, $65
+tok13:   defb    $20, $84
+tok14:   defb    $6F, $77
+tok15:   defb    $86, $20
+tok16:   defb    $72, $20
+tok17:   defb    $65, $6C
+tok18:   defb    $74, $20
+tok19:   defb    $74, $6F
+tok20:   defb    $61, $6D
+tok21:   defb    $8A, $67
+tok22:   defb    $6C, $65
+tok23:   defb    $81, $61
+tok24:   defb    $85, $20
+tok25:   defb    $6F, $66
+tok26:   defb    $6E, $20
+tok27:   defb    $85, $8F
+tok28:   defb    $74, $69
+tok29:   defb    $67, $65
+tok30:   defb    $68, $61
+tok31:   defb    $6F, $6C
+tok32:   defb    $6F, $90
+tok33:   defb    $79, $8B
+tok34:   defb    $73, $61
+tok35:   defb    $76, $80
+tok36:   defb    $20, $72
+tok37:   defb    $61, $72
+tok38:   defb    $61, $70
+tok39:   defb    $81, $84
+tok40:   defb    $96, $76
+tok41:   defb    $A8, $91
+tok42:   defb    $73, $83
+tok43:   defb    $67, $94
+tok44:   defb    $20, $77
+tok45:   defb    $6F, $67
+tok46:   defb    $AD, $75
+tok47:   defb    $6F, $72
+tok48:   defb    $6F, $6D
+tok49:   defb    $69, $63
+tok50:   defb    $65, $9A
+tok51:   defb    $8E, $20
+tok52:   defb    $61, $63
+tok53:   defb    $6B, $20
+tok54:   defb    $75, $70
+tok55:   defb    $65, $2E
+tok56:   defb    $61, $86
+tok57:   defb    $9C, $87
+tok58:   defb    $64, $69
+tok59:   defb    $20, $63
+tok60:   defb    $75, $6E
+tok61:   defb    $66, $69
+tok62:   defb    $69, $92
+tok63:   defb    $20, $74
+tok64:   defb    $73, $68
+tok65:   defb    $65, $73
+tok66:   defb    $6E, $94
+tok67:   defb    $74, $65
+tok_end:

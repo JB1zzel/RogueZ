@@ -35,7 +35,7 @@
         INCLUDE "crt/classic/crt_rules.inc"
 
         defc    RAMPAGES = 96           ; $2000-$7FFF
-        defc    NBANKS = 5              ; code banks 0-4 below the application
+        defc    NBANKS = 6              ; code banks 0-5 below the application
         defc    DATABANK = NBANKS - 1   ; bank; the last also has the data image
 
         SECTION CODE

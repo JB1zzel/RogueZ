@@ -1,0 +1,10 @@
+far targets (stubs): 129, 1032 bytes of stubs
+direct calls within a bank: 314
+far calls (static): 255
+function addresses -> stubs: 50
+bank 0: chase monsters new_level rooms wizard
+bank 1: daemon daemons potions rings sticks zmap zview
+bank 2: armor command main misc zlook
+bank 3: options passages rip save zcold zsave
+bank 4: fight init scrolls weapons
+bank 5: move pack things

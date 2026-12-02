@@ -1,0 +1,3 @@
+defc in_topics = $F684
+defc in_commands = $F6A4
+defc in_help = $F785

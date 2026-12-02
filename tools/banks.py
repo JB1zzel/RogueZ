@@ -32,7 +32,7 @@ import z80size  # noqa: E402
 ASMDIR = os.environ.get('ROGUE_BUILD', os.path.join(HERE, '..', 'build-size'))
 CALLS = os.path.join(HERE, 'calls.json')
 BANK = 16384
-RESERVE = 48            # per bank: its signature (16 bytes), estimate slack
+RESERVE = 128            # per bank: its signature (16 bytes), estimate slack
 STUBW = float(os.environ.get('ROGUE_STUBW', '100'))  # cost of a stub
 DATA_RESERVE = 3712     # the last bank also holds the first values of the
                         # initialised data, packed, and the MENU and help

@@ -42,20 +42,40 @@ extern void z_savedel(char *name), z_newgame(void);
 extern char zb_valid, full;
 extern unsigned char z_pdirty;
 
-static char zname[16];                  /* in RAM: OZ reads the name */
+#ifdef __SPECTRUM__
+static char zname[16];
+#define z_savepath() strcpy(zname, ZSAVE)
+#else
+static char zname[48];                  /* in RAM: OZ reads the name */
+extern int oz_paneldev(char *buf);
+
+/* the save file goes on the Panel's default device: ":RAM.1/rogue.sav" */
+static void
+z_savepath(void)
+{
+    char *p = zname;
+
+    zname[oz_paneldev(zname)] = 0;
+    while (*p > ' ')
+        p++;
+    if (p != zname)
+        *p++ = '/';
+    strcpy(p, ZSAVE);
+}
+#endif
 
 void
 save_game()
 {
     int r;
 
-    strcpy(zname, ZSAVE);
+    z_savepath();
     r = z_ramsave(zname);
     zb_valid = 0;                       /* zb_shown was the packer's scratch */
     if (r)
-        msg("game saved in %s; it is offered when Rogue starts", ZSAVE);
+        msg("saved in %s; offered at start", zname);
     else
-        msg("could not save the game in %s", ZSAVE);
+        msg("could not save the game in %s", zname);
 }
 
 /*
@@ -67,7 +87,7 @@ z_try_restore(void)
 {
     int r;
 
-    strcpy(zname, ZSAVE);
+    z_savepath();
     if (!z_savexists(zname))
         return;
     clear();

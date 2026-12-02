@@ -1,0 +1,3 @@
+defc in_topics = $C006
+defc in_commands = $C026
+defc in_help = $C0E7

@@ -1,0 +1,4 @@
+defc in_topics = $F896
+defc in_commands = $F8B6
+defc in_help = $F977
+defc in_tokens = $FED6

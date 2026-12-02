@@ -2,15 +2,15 @@
 """mkcard.py BUILD KIT - make BUILD/rogue.epr, a 128K Z88 application card
 (also the source of the RAM application files: tools/mkramapp.py).
 
-  bank $38-$39  empty
-  bank $3A-$3E  code banks 0-4 (BUILD/rogue_code_bankN.bin, at $8000); the
+  bank $38      empty
+  bank $39-$3E  code banks 0-5 (BUILD/rogue_code_bankN.bin, at $8000); the
                 last also has, at its top, the first values of the
                 initialised data (packed), then the MENU and help (z88/mth.asm,
                 help pages from z88/help.txt), untokenized: OZ before 4.3
                 cannot use a token table
   bank $3F      application bank: rogue_CODE.bin from $C000, then the DOR
                 (z88/dor.asm, assembled with the kit's mpm) from $FF80
-Six banks (OZ 4.7's installer, Index, loads at most 7).  rogue_crt0.asm's
+Seven banks (OZ 4.7's installer, Index, loads at most 7).  rogue_crt0.asm's
 NBANKS is the number of code banks; mkcard patches the data's offset (rb_dat).
 """
 import os
@@ -93,7 +93,7 @@ data_off = (mth_off - len(data)) & ~0xF            # the data just below the MEN
 # the number of code banks: rogue_crt0.asm's NBANKS (bank NBANKS-1 has the
 # data and the MENU); the banks below them are empty
 NB = int(re.search(r'defc\s+NBANKS\s*=\s*(\d+)', open(os.path.join(here, '..', 'z88', 'rogue_crt0.asm')).read()).group(1))
-assert NB == 5, 'dor.asm BANK_MTH ($3E) assumes 5 code banks'
+assert 1 <= NB <= 7, 'code banks $%02X-$3E (dor.asm: BANK_MTH $3E, the last)' % (0x3F - NB)
 banks = [b'\xff' * 0x4000] * (7 - NB)
 nbank = 0
 for i in range(NB):

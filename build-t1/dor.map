@@ -1,0 +1,30 @@
+DORAPLF_1_END                   = 0000FFD3, L: ROGUE_DOR
+DORAPLF_1_START                 = 0000FFC0, L: ROGUE_DOR
+DORAPPL_1_END                   = 0000FE36, L: ROGUE_DOR
+DORAPPL_1_START                 = 0000FE00, L: ROGUE_DOR
+DT_HLP_1_RECORD                 = 0000FE1F, L: ROGUE_DOR
+DT_HLP_1_RECORD_END             = 0000FE2D, L: ROGUE_DOR
+DT_INF_1_RECORD                 = 0000FE0B, L: ROGUE_DOR
+DT_INF_1_RECORD_END             = 0000FE1F, L: ROGUE_DOR
+DT_NAM_1_RECORD                 = 0000FE2D, L: ROGUE_DOR
+DT_NAM_1_RECORD_END             = 0000FE35, L: ROGUE_DOR
+DT_NAM_2_RECORD                 = 0000FFCB, L: ROGUE_DOR
+DT_NAM_2_RECORD_END             = 0000FFD2, L: ROGUE_DOR
+END_OF_DOR                      = 0000FE36, L: ROGUE_DOR
+IN_DOR                          = 0000FE00, L: ROGUE_DOR
+
+
+IN_DOR                          = 0000FE00, L: ROGUE_DOR
+DORAPPL_1_START                 = 0000FE00, L: ROGUE_DOR
+DT_INF_1_RECORD                 = 0000FE0B, L: ROGUE_DOR
+DT_INF_1_RECORD_END             = 0000FE1F, L: ROGUE_DOR
+DT_HLP_1_RECORD                 = 0000FE1F, L: ROGUE_DOR
+DT_NAM_1_RECORD                 = 0000FE2D, L: ROGUE_DOR
+DT_HLP_1_RECORD_END             = 0000FE2D, L: ROGUE_DOR
+DT_NAM_1_RECORD_END             = 0000FE35, L: ROGUE_DOR
+END_OF_DOR                      = 0000FE36, L: ROGUE_DOR
+DORAPPL_1_END                   = 0000FE36, L: ROGUE_DOR
+DORAPLF_1_START                 = 0000FFC0, L: ROGUE_DOR
+DT_NAM_2_RECORD                 = 0000FFCB, L: ROGUE_DOR
+DT_NAM_2_RECORD_END             = 0000FFD2, L: ROGUE_DOR
+DORAPLF_1_END                   = 0000FFD3, L: ROGUE_DOR

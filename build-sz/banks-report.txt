@@ -1,0 +1,40 @@
+Banked units (module code minus resident functions, plus its strings)
+total 78042 bytes in 5 banks of 16336 usable bytes (the last 13072: data, MENU)
+
+  bank 0: 16237 bytes (147 free)
+    move 4730, chase 4510, rooms 3662, daemons 2579, armor 756
+
+  bank 1: 16215 bytes (169 free)
+    pack+things 9954, fight 6261
+
+  bank 2: 16246 bytes (138 free)
+    rip 3704, scrolls 3539, passages 3187, monsters 2245, zcold+zfmt 1640, new_level 1467, zmap 464
+
+  bank 3: 16277 bytes (107 free)
+    command 6554, sticks 5000, misc+zlook 3754, wizard 969
+
+  bank 4: 13067 bytes (3317 free)
+    potions 3803, init 2271, weapons 2078, rings 1515, save+zsave 1300, main 1094, options 1006
+
+far calls in the recorded games: 26798 of 2639824 calls (1.02%)
+most frequent far calls:
+      8710  stomach (daemons, bank 0) -> ring_eat (rings, bank 4)
+      4452  command (command, bank 3) -> do_move (move, bank 0)
+      4361  playit (main, bank 4) -> command (command, bank 3)
+      4126  do_move (move, bank 0) -> floor_at (pack, bank 1)
+      1540  floor_ch (pack, bank 1) -> show_floor (misc, bank 3)
+       625  look (zlook, bank 3) -> see_monst (chase, bank 0)
+       338  look (zlook, bank 3) -> wake_monster (monsters, bank 2)
+       164  fight (fight, bank 1) -> runto (chase, bank 0)
+       164  do_move (move, bank 0) -> fight (fight, bank 1)
+       157  find_floor (rooms, bank 0) -> rnd_room (new_level, bank 2)
+       155  new_monster (monsters, bank 2) -> roomin (chase, bank 0)
+       143  do_chase (chase, bank 0) -> attack (fight, bank 1)
+       126  command (command, bank 3) -> do_run (move, bank 0)
+       117  door_open (move, bank 0) -> wake_monster (monsters, bank 2)
+       115  new_level (new_level, bank 2) -> roomin (chase, bank 0)
+
+far-call stubs needed: 97 functions called across banks or from resident code, 14 used as function pointers (107 distinct)
+
+S2 (fixed card bank): resident code 5949 + tables 3640 + library ~5000 = ~14589 of 16384
+RAM (data + bss, no heap/stack): 23967
